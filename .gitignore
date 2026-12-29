@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/logo.base64
+.env
+.env.*
+!.env.example
+.wrangler/
+.miniflare/

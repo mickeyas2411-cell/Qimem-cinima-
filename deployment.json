@@ -1,0 +1,11 @@
+{
+  "worker": "qimem-cinema",
+  "origin": "https://qimem-cinema.mickeyas2411.workers.dev",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "main_module": "dist/worker.mjs",
+  "database": {"binding": "DB", "name": "qimem-cinema", "id": "c31b8f62-7023-4757-8959-a22670497e56"},
+  "secret_names": ["AUTH_SECRET", "SETUP_KEY_HASH", "CHAPA_SECRET_KEY"],
+  "video_storage": "not-enabled",
+  "payments": "test-only"
+}

@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS cinema_owner (singleton INTEGER PRIMARY KEY CHECK(singleton=1), user_id TEXT NOT NULL UNIQUE REFERENCES user(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS workspace (id TEXT PRIMARY KEY, data TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS films (id TEXT PRIMARY KEY,title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',genre TEXT NOT NULL DEFAULT '',language TEXT NOT NULL DEFAULT 'አማርኛ',cast TEXT NOT NULL DEFAULT '',age TEXT NOT NULL DEFAULT '18+',duration INTEGER NOT NULL DEFAULT 90,price INTEGER NOT NULL DEFAULT 10000,rental_hours INTEGER NOT NULL DEFAULT 48,status TEXT NOT NULL DEFAULT 'draft',poster TEXT,trailer_url TEXT,video_url TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS artwork (id TEXT PRIMARY KEY,mime TEXT NOT NULL,data TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES user(id),film_id TEXT NOT NULL REFERENCES films(id),code TEXT NOT NULL DEFAULT '',campaign TEXT NOT NULL DEFAULT '',affiliate TEXT NOT NULL DEFAULT '',base INTEGER NOT NULL,discount INTEGER NOT NULL,net INTEGER NOT NULL,commission INTEGER NOT NULL,rate REAL NOT NULL DEFAULT 0,status TEXT NOT NULL CHECK(status IN ('pending','paid','failed','refunded')),mode TEXT NOT NULL CHECK(mode IN ('test','live')),checkout_url TEXT,rental_hours INTEGER NOT NULL,created_at TEXT NOT NULL,paid_at TEXT,expires_at TEXT);
+CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id,created_at);
+CREATE INDEX IF NOT EXISTS orders_code ON orders(campaign,status);
+CREATE TABLE IF NOT EXISTS activity (id TEXT PRIMARY KEY,user_id TEXT NOT NULL,text TEXT NOT NULL,time TEXT NOT NULL);
